@@ -1,0 +1,114 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 0;
+    color: #333;
+}
+
+.formulario {
+    width: 400px;
+    margin: 30px auto;
+}
+
+h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.5;
+}
+
+h2 {
+    font-size: 16px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 13px;
+    background-color: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #e94b26;
+}
+
+#erro-email,
+#erro-telefone {
+    display: block;
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.termos {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+.termos input {
+    width: auto;
+    margin-right: 8px;
+    margin-top: 3px;
+}
+
+.termos label {
+    margin: 0;
+    line-height: 1.5;
+}
+
+a {
+    color: #e94b26;
+    text-decoration: none;
+}
+
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 15px;
+    border: 1px solid #e94b26;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+button:first-child {
+    background-color: white;
+    color: #e94b26;
+}
+
+button:last-child {
+    background-color: #e94b26;
+    color: white;
+}
+
+@media (max-width: 500px) {
+    .formulario {
+        width: 90%;
+    }
+}
