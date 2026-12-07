@@ -1,75 +1,121 @@
 
+:root {
+    --azul: #2135a6;
+    --laranja: #e43a12;
+    --texto: #292524;
+    --texto-secundario: #57534e;
+    --borda: #d6d3d1;
+    --erro: #dc2626;
+    --branco: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: white;
     margin: 0;
-    color: #333;
+    background-color: var(--branco);
+    color: var(--texto);
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 51fr) minmax(0, 49fr);
+    align-items: start;
 }
 
 .formulario {
-    width: 400px;
-    margin: 30px auto;
+    min-width: 0;
+    padding: clamp(24px, 5vw, 64px);
 }
 
-h1 {
+.formulario h1 {
+    margin: 0 0 8px;
     font-size: 24px;
-    margin-bottom: 10px;
+    line-height: 1.2;
 }
 
-p {
+.formulario p {
+    margin: 0;
+    color: var(--texto-secundario);
     font-size: 14px;
-    color: #555;
     line-height: 1.5;
 }
 
-h2 {
+.formulario h2 {
+    margin: 36px 0 16px;
     font-size: 16px;
-    margin-top: 30px;
-    margin-bottom: 20px;
+    line-height: 1.2;
 }
 
-label {
+.formulario label {
     display: block;
+    margin: 18px 0 6px;
+    color: var(--texto-secundario);
     font-size: 13px;
-    margin-top: 18px;
-    margin-bottom: 8px;
 }
 
-input,
-select {
+.formulario input:not([type="checkbox"]),
+.formulario select {
+    display: block;
     width: 100%;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    font-size: 13px;
-    background-color: white;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    background-color: var(--branco);
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
 }
 
-input:focus,
-select:focus {
-    outline: none;
-    border-color: #e94b26;
+.formulario input::placeholder {
+    color: var(--texto-secundario);
 }
 
+.formulario :is(input, select, button, a):focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 2px;
+}
+
+#erro-nascimento,
+#erro-cpf,
 #erro-email,
 #erro-telefone {
     display: block;
-    color: red;
+    color: var(--erro);
     font-size: 12px;
+    line-height: 1.5;
+}
+
+#erro-nascimento:not(:empty),
+#erro-cpf:not(:empty),
+#erro-email:not(:empty),
+#erro-telefone:not(:empty) {
     margin-top: 5px;
 }
 
+.formulario input[aria-invalid="true"] {
+    border-color: var(--erro);
+}
+
+/* Termos e botões. */
 .termos {
     display: flex;
     align-items: flex-start;
-    margin-top: 25px;
-    font-size: 12px;
+    gap: 10px;
+    margin-top: 28px;
 }
 
-.termos input {
-    width: auto;
-    margin-right: 8px;
-    margin-top: 3px;
+.termos input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin: 2px 0 0;
+    accent-color: var(--azul);
 }
 
 .termos label {
@@ -77,38 +123,84 @@ select:focus {
     line-height: 1.5;
 }
 
-a {
-    color: #e94b26;
+.termos a {
+    color: var(--laranja);
     text-decoration: none;
+}
+
+.termos a:hover {
+    text-decoration: underline;
 }
 
 .botoes {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 10px;
-    margin-top: 30px;
+    gap: 12px;
+    margin-top: 36px;
 }
 
-button {
-    padding: 10px 15px;
-    border: 1px solid #e94b26;
-    border-radius: 5px;
+.botoes button {
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid var(--laranja);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
     cursor: pointer;
-    font-size: 13px;
 }
 
-button:first-child {
-    background-color: white;
-    color: #e94b26;
+.botoes button[type="button"] {
+    background-color: var(--branco);
+    color: var(--laranja);
 }
 
-button:last-child {
-    background-color: #e94b26;
-    color: white;
+.botoes button[type="submit"] {
+    background-color: var(--laranja);
+    color: var(--branco);
 }
 
-@media (max-width: 500px) {
-    .formulario {
-        width: 90%;
+
+.painel-visual {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    background-color: var(--azul);
+}
+
+.painel-ilustracao,
+.painel-logo {
+    position: absolute;
+    left: 50%;
+    display: block;
+    height: auto;
+    transform: translateX(-50%);
+}
+
+.painel-ilustracao {
+    top: 17%;
+    width: 80%;
+}
+
+.painel-logo {
+    bottom: 11%;
+    width: 34%;
+}
+
+@media (max-width: 700px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .painel-visual {
+        aspect-ratio: 1 / 1;
+    }
+
+    .painel-ilustracao {
+        top: 8%;
+        width: 68%;
+    }
+
+    .painel-logo {
+        bottom: 9%;
     }
 }
