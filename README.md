@@ -30,9 +30,9 @@ Verificação de dados obrigatórios antes da confirmação da inscrição.
 
 Botões para confirmar ou cancelar o preenchimento.
 
-Acesso ao projeto
+## Acesso ao projeto
 
-Visualizar formulário publicado
+[Visualizar formulário publicado](https://siqueiramichelle2004-cpu.github.io/formulario-inscricao/)
 
 Desenvolvimento
 
